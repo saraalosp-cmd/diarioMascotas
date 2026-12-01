@@ -11,6 +11,7 @@ composeBom = "2026.02.01"
 navigation = "2.9.6"
 serialization = "1.9.0"
 runtime = "1.12.1"
+coreSplashscreen = "1.2.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -30,6 +31,7 @@ androidx-compose-material3 = { group = "androidx.compose.material3", name = "mat
 androidx-navigation = { group = "androidx.navigation", name = "navigation-compose", version.ref="navigation" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization"}
 androidx-compose-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
+androidx-core-splashscreen = {group = "androidx.core", name = "core-splashscreen", version.ref = "coreSplashscreen"}
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
