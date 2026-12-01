@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">DiarioMascotas</string>
+    <string name="inicio">Mis mascotas</string>
+    <string name="lista">Añade tus mascotas</string>
 </resources>
