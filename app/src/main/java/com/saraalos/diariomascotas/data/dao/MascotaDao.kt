@@ -6,6 +6,7 @@ import androidx.room3.Insert
 import androidx.room3.Query
 import androidx.room3.Update
 import com.saraalos.diariomascotas.data.Mascota
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface MascotaDao {
@@ -15,8 +16,8 @@ interface MascotaDao {
     @Delete
     suspend fun delete(mascotas: Mascota)
 
-    @Query ("SELECT * FROM mascota")
-    suspend fun getAll(): List<Mascota>
+    @Query ("SELECT * FROM mascota ORDER BY nombre")
+    fun getAll(): Flow<List<Mascota>>
 
     @Query ("SELECT * FROM mascota WHERE id = :search")
     suspend fun getById(search: Long): Mascota?
