@@ -2,34 +2,60 @@ package com.saraalos.diariomascotas.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.saraalos.diariomascotas.R
+import com.saraalos.diariomascotas.data.Mascota
+import com.saraalos.diariomascotas.ui.screens.components.MascotaCard
 import com.saraalos.diariomascotas.ui.screens.layout.AppScaffold
 
 @Composable
-fun InicioScreen (navController: NavController) {
+fun InicioScreen (
+    navController: NavController,
+    inicioViewModel: InicioViewModel
+) {
+
+    val mascotas: List<Mascota> by inicioViewModel.mascotas.collectAsState()
+
     AppScaffold(
         title = stringResource(id = R.string.inicio),
         navController = navController
     ) {paddingValues ->
-
-        Column (
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(
-                text = stringResource(id = R.string.lista)
-            )
+        if (mascotas.isEmpty()) {
+            Column (
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text (text = stringResource(id = R.string.listaVacia))
+            }
+        } else {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(paddingValues),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(horizontal = 16.dp)
+            ) {
+                items(mascotas) {mascota ->
+                    MascotaCard(mascota = mascota)
+                }
+            }
         }
     }
 }

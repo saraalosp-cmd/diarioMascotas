@@ -3,4 +3,5 @@
     <string name="inicio">Mis mascotas</string>
     <string name="lista">Añade tus mascotas</string>
     <string name="edad">%d años</string>
+    <string name="listaVacia">Aún no hay mascotas</string>
 </resources>
