@@ -23,6 +23,11 @@ import androidx.compose.material.icons.filled.Pets
 import androidx.compose.material3.Button
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -50,6 +55,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.saraalos.diariomascotas.R
+import com.saraalos.diariomascotas.data.Especie
 import com.saraalos.diariomascotas.data.Sexo
 import com.saraalos.diariomascotas.ui.screens.layout.AppScaffold
 import com.saraalos.diariomascotas.ui.theme.DiarioMascotasTheme
@@ -59,11 +65,12 @@ import java.time.format.DateTimeFormatter
 import java.time.Instant
 
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FormularioMascotaScreen (navController: NavController){
 
     var nombre by remember { mutableStateOf("") }
-    var especie by remember { mutableStateOf("") }
+    var especie by remember { mutableStateOf<Especie?>(null) }
     var raza by remember { mutableStateOf("Mestizo") }
     var sexo by remember { mutableStateOf<Sexo?>(null) }
     var fechaNacimiento by remember { mutableStateOf<LocalDate?>(null) }
@@ -74,6 +81,7 @@ fun FormularioMascotaScreen (navController: NavController){
                 utcTimeMillis <= System.currentTimeMillis()
         }
     )
+    var especieExpandida by remember { mutableStateOf(false)}
 
     var errores by rememberSaveable { mutableStateOf(false) }
     val regexSoloLetrasYEspacios = remember { Regex("^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\\s]+$") }
@@ -81,7 +89,7 @@ fun FormularioMascotaScreen (navController: NavController){
     // Función auxiliar para restablecer los campos del formulario a su estado inicial
     fun clearForm() {
         nombre = ""
-        especie = ""
+        especie = null
         raza = "Mestizo"
         fechaNacimiento = null
         sexo = null
@@ -90,13 +98,13 @@ fun FormularioMascotaScreen (navController: NavController){
 
     // Propiedad derivada: comprueba si el formulario tiene algún dato escrito
     val isFormDirty = nombre.isNotBlank() ||
-            especie.isNotBlank() ||
+            especie!= null ||
             fechaNacimiento != null ||
             sexo != null
 
     // Propiedad derivada: comprueba si todos los campos requeridos están rellenos
     val isFormComplete = nombre.isNotBlank() &&
-            especie.isNotBlank() &&
+            especie!= null &&
             fechaNacimiento != null &&
             sexo != null
 
@@ -173,28 +181,59 @@ fun FormularioMascotaScreen (navController: NavController){
 
             Spacer(modifier = Modifier.height(5.dp))
 
-            OutlinedTextField(
-                value = especie,
-                onValueChange = { nuevaEspecie ->
-                    if (nuevaEspecie.isEmpty() || nuevaEspecie.matches(regexSoloLetrasYEspacios)) {
-                        especie = nuevaEspecie
-                    }
-                },
-                isError = errores && especie.isBlank(),
-                supportingText = {
-                    if (errores && especie.isBlank()) {
+            ExposedDropdownMenuBox(
+                expanded = especieExpandida,
+                onExpandedChange = {
+                    especieExpandida = it
+                }
+            ) {
+                OutlinedTextField(
+                    value = especie?.texto ?: "",
+                    onValueChange = { },
+                    readOnly = true,
+                    isError = errores && especie == null,
+                    trailingIcon = {
+                        ExposedDropdownMenuDefaults.TrailingIcon(
+                            expanded = especieExpandida
+                        )
+                    },
+                    supportingText = {
+                        if (errores && especie == null) {
+                            Text(
+                                stringResource(id = R.string.error)
+                            )
+                        }
+                    },
+                    placeholder = {
                         Text(
-                            stringResource(id = R.string.error)
+                            text = stringResource(id = R.string.especieph)
+                        )
+                    },
+                    modifier = Modifier
+                        .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                        .fillMaxWidth()
+                )
+
+                ExposedDropdownMenu(
+                    expanded = especieExpandida,
+                    onDismissRequest = {
+                        especieExpandida = false
+                    }
+                ) {
+                    Especie.entries.forEach { opcion ->
+                        DropdownMenuItem(
+                            text = {
+                                Text (opcion.texto)
+                            },
+                            onClick = {
+                                especie = opcion
+                                especieExpandida = false
+                            }
                         )
                     }
-                },
-                placeholder = {
-                    Text(
-                        text = stringResource(id = R.string.especieph)
-                    )
-                },
-                modifier = Modifier.fillMaxWidth()
-            )
+                }
+            }
+
 
             Spacer(modifier = Modifier.height(10.dp))
 
@@ -322,7 +361,7 @@ fun FormularioMascotaScreen (navController: NavController){
                             onClick = null,
                         )
                         Text(
-                            text = if (option == Sexo.MACHO) "Macho" else "Hembra",
+                            text = option.texto,
                             style = MaterialTheme.typography.bodyLarge
                         )
                     }

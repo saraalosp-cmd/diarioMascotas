@@ -32,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.saraalos.diariomascotas.R
+import com.saraalos.diariomascotas.data.Especie
 import com.saraalos.diariomascotas.data.Mascota
 import com.saraalos.diariomascotas.data.Sexo
 import com.saraalos.diariomascotas.ui.theme.DiarioMascotasTheme
@@ -85,7 +86,7 @@ fun MascotaCard (
                         imageVector =
                             if (mascota.sexo == Sexo.MACHO) {Icons.Default.Male}
                             else Icons.Default.Female,
-                        contentDescription = "Imagen",
+                        contentDescription = mascota.sexo.texto,
                         Modifier.size(15.dp)
                     )
                 }
@@ -95,7 +96,7 @@ fun MascotaCard (
                 ) {
                     // === ESPECIE Y RAZA ===
                     Text(
-                        text = mascota.especie,
+                        text = mascota.especie.texto,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -163,7 +164,7 @@ fun MascotaCardPreview() {
         MascotaCard(
             mascota = Mascota(
                 nombre = "Riki",
-                especie = "Perro",
+                especie = Especie.PERRO,
                 raza = "Mestizo",
                 sexo = Sexo.MACHO,
                 fechaNacimiento = LocalDate.of(2019, 3, 2)

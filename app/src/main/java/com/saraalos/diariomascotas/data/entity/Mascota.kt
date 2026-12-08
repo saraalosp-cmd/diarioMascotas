@@ -9,7 +9,7 @@ import java.time.LocalDate
 data class Mascota (
     @PrimaryKey (autoGenerate = true) val id: Long = 0L,
     @ColumnInfo val nombre: String,
-    @ColumnInfo val especie: String,
+    @ColumnInfo val especie: Especie,
     @ColumnInfo val raza: String = "Mestizo",
     @ColumnInfo val sexo: Sexo,
     @ColumnInfo (name = "fecha_nacimiento") val fechaNacimiento: LocalDate,

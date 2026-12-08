@@ -8,11 +8,11 @@
     <string name="nombre">Nombre *</string>
     <string name="nombreph">Introduce el nombre de tu mascota</string>
     <string name="especie">Especie *</string>
-    <string name="especieph">Introduce la especie de tu mascota</string>
+    <string name="especieph">Escoge la especie de tu mascota</string>
     <string name="raza">Raza</string>
     <string name="razaph">Introduce la raza de tu mascota</string>
     <string name="nac">Fecha de nacimiento *</string>
-    <string name="nacph">Introduce la fecha de nacimiento de tu mascota</string>
+    <string name="nacph">Introduce la fecha de nacimiento</string>
     <string name="sexo">Sexo *</string>
     <string name="sexoph">Introduce el sexo de tu mascota</string>
     <string name="aceptar">Aceptar</string>
