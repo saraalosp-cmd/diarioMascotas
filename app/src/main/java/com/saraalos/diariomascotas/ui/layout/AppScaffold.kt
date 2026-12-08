@@ -1,4 +1,4 @@
-package com.saraalos.diariomascotas.ui.screens.layout
+package com.saraalos.diariomascotas.ui.layout
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material.icons.Icons

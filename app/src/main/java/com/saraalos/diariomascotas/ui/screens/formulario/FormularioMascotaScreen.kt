@@ -56,9 +56,11 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.saraalos.diariomascotas.R
 import com.saraalos.diariomascotas.data.Especie
+import com.saraalos.diariomascotas.data.Mascota
 import com.saraalos.diariomascotas.data.Sexo
-import com.saraalos.diariomascotas.ui.screens.layout.AppScaffold
+import com.saraalos.diariomascotas.ui.layout.AppScaffold
 import com.saraalos.diariomascotas.ui.theme.DiarioMascotasTheme
+import com.saraalos.diariomascotas.ui.viewmodel.MascotaViewModel
 import java.time.LocalDate
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
@@ -67,7 +69,10 @@ import java.time.Instant
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FormularioMascotaScreen (navController: NavController){
+fun FormularioMascotaScreen (
+    navController: NavController,
+    mascotaViewModel: MascotaViewModel
+){
 
     var nombre by remember { mutableStateOf("") }
     var especie by remember { mutableStateOf<Especie?>(null) }
@@ -402,7 +407,15 @@ fun FormularioMascotaScreen (navController: NavController){
                 Button(
                     onClick = {
                         if (isFormComplete) {
-
+                            val mascota = Mascota(
+                                nombre = nombre.trim(),
+                                especie = especie!!,
+                                raza = raza.ifBlank{"Mestizo"},
+                                fechaNacimiento = fechaNacimiento!!,
+                                sexo = sexo!!
+                            )
+                            mascotaViewModel.guardarMascota(mascota)
+                            navController.popBackStack()
                         } else {
                             errores = true
                         }
@@ -414,14 +427,5 @@ fun FormularioMascotaScreen (navController: NavController){
                 }
             }
         }
-    }
-}
-
-
-@Preview(showBackground = true)
-@Composable
-fun FormularioMascotaScreenPreview() {
-    DiarioMascotasTheme {
-        FormularioMascotaScreen(navController = rememberNavController())
     }
 }

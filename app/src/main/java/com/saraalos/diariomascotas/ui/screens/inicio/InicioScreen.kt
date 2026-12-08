@@ -24,16 +24,17 @@ import androidx.navigation.NavController
 import com.saraalos.diariomascotas.R
 import com.saraalos.diariomascotas.data.Mascota
 import com.saraalos.diariomascotas.ui.navigation.Routes
-import com.saraalos.diariomascotas.ui.screens.components.MascotaCard
-import com.saraalos.diariomascotas.ui.screens.layout.AppScaffold
+import com.saraalos.diariomascotas.ui.components.MascotaCard
+import com.saraalos.diariomascotas.ui.layout.AppScaffold
+import com.saraalos.diariomascotas.ui.viewmodel.MascotaViewModel
 
 @Composable
 fun InicioScreen (
     navController: NavController,
-    inicioViewModel: InicioViewModel
+    mascotaViewModel: MascotaViewModel
 ) {
 
-    val mascotas: List<Mascota> by inicioViewModel.mascotas.collectAsState()
+    val mascotas: List<Mascota> by mascotaViewModel.mascotas.collectAsState()
 
     AppScaffold(
         title = stringResource(id = R.string.inicio),

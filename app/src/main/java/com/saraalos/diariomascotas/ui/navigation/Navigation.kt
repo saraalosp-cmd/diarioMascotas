@@ -7,23 +7,23 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.saraalos.diariomascotas.ui.screens.FormularioMascotaScreen
 import com.saraalos.diariomascotas.ui.screens.InicioScreen
-import com.saraalos.diariomascotas.ui.screens.InicioViewModel
+import com.saraalos.diariomascotas.ui.viewmodel.MascotaViewModel
 
 @Composable
 fun Navigation() {
     val navController = rememberNavController()
-    val inicioViewModel: InicioViewModel = viewModel(factory = InicioViewModel.Factory)
+    val mascotaViewModel: MascotaViewModel = viewModel(factory = MascotaViewModel.Factory)
 
     NavHost(
         navController = navController,
         startDestination = Routes.Inicio
     ) {
         composable<Routes.Inicio> {
-            InicioScreen(navController, inicioViewModel)
+            InicioScreen(navController, mascotaViewModel)
         }
 
         composable<Routes.FormularioMascota> {
-            FormularioMascotaScreen(navController)
+            FormularioMascotaScreen(navController, mascotaViewModel)
         }
     }
 }
