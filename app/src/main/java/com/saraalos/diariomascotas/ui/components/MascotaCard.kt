@@ -25,15 +25,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.saraalos.diariomascotas.R
-import com.saraalos.diariomascotas.data.Especie
 import com.saraalos.diariomascotas.data.Mascota
 import com.saraalos.diariomascotas.data.Sexo
-import com.saraalos.diariomascotas.ui.theme.DiarioMascotasTheme
 import java.time.LocalDate
 import java.time.Period
+
+/**
+ * Tarjeta de una mascota para la lista de Inicio.
+ * Muestra imagen, nombre con su sexo, especie, raza, edad y peso.
+ *
+ * @param mascota la mascota que se pinta
+ * @param onClick qué hace al pulsar la tarjeta (lo decie la pantalla que la usa)
+ */
 
 @Composable
 fun MascotaCard (
@@ -66,14 +71,15 @@ fun MascotaCard (
 
             Column(
                 horizontalAlignment = Alignment.Start,
+                /** weight(1f): ocupa el espacio sobrante y empuja la flecha al borde derecho. */
                 modifier = Modifier.weight(1f)
             ) {
                 Row(
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-
                     // === NOMBRE Y SEXO ===
+
                     Text(
                         text = mascota.nombre,
                         style = MaterialTheme.typography.titleMedium
@@ -90,10 +96,9 @@ fun MascotaCard (
                     )
                 }
 
-                Row (
-
-                ) {
+                Row {
                     // === ESPECIE Y RAZA ===
+
                     Text(
                         text = mascota.especie.texto,
                         style = MaterialTheme.typography.bodySmall,
@@ -117,10 +122,10 @@ fun MascotaCard (
                     )
                 }
 
-                Row (
-
-                ) {
+                Row {
                     // === EDAD Y PESO ===
+
+                    /** La edad no se guarda: se calcula desde la fecha de nacimiento.*/
                     val edad = Period.between(mascota.fechaNacimiento, LocalDate.now()).years
 
                     Text(
@@ -146,6 +151,7 @@ fun MascotaCard (
                 }
             }
 
+            /** Solo indica que la tarjeta se puede pulsar, la acción la hace la Card entera. */
             Icon(
                 Icons.AutoMirrored.Filled.ArrowForwardIos,
                 contentDescription = null

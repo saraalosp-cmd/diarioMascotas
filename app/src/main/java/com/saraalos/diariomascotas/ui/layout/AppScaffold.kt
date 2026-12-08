@@ -11,9 +11,18 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
-import com.saraalos.diariomascotas.R
+
+/**
+ * Estructura común de todas las pantallas: barra superior con título, flecha
+ * para volver (si hay pantalla anterior) y botón flotante opcional.
+ *
+ * @param title texto de la barra superior
+ * @param navController se usa para saber si hay pantalla anterior y para volver
+ * @param actions icono a la derecha de la barra (papelera al editar). Opcional.
+ * @param floatingActionButton botón flotante para añadir mascota. Opcional.
+ * @param content contenido de la pantalla, recibe el padding para no quedar debajo de la barra.
+ */
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -35,6 +44,7 @@ fun AppScaffold(
                 },
 
                 navigationIcon = {
+                    // Solo hay flecha si hay una pantalla a la que volver
                     if (navController.previousBackStackEntry != null) {
                         IconButton(onClick = {
                             navController.popBackStack()
@@ -46,7 +56,6 @@ fun AppScaffold(
                         }
                     }
                 },
-
                 actions = { actions() }
             )
         },

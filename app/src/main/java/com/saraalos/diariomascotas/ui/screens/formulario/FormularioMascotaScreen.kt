@@ -66,6 +66,11 @@ import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.Instant
 
+/**
+ * Formulario para crear o editar una mascota.
+ * - mascotaId = 0: mascota nueva (campos vacíos, Guardar inserta)
+ * - mascotaId != 0: edición (carga sus datos, Guardar actualiza y aparece la papelera para eliminar)
+ */
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -75,48 +80,38 @@ fun FormularioMascotaScreen (
     mascotaId: Long
 ){
 
+    // rememberSaveable: los datos se conservan al girar la pantalla
     var nombre by rememberSaveable { mutableStateOf("") }
     var especie by rememberSaveable { mutableStateOf<Especie?>(null) }
     var raza by rememberSaveable { mutableStateOf("Mestizo") }
     var sexo by rememberSaveable { mutableStateOf<Sexo?>(null) }
     var fechaNacimiento by rememberSaveable { mutableStateOf<LocalDate?>(null) }
     var mostrarCalendario by rememberSaveable { mutableStateOf(false) }
+
+    // Solo se pueden elegir fechas hasta hoy (no hay nacimientos en el futuro)
     val datePickerState = rememberDatePickerState(
         selectableDates = object : SelectableDates {
             override fun isSelectableDate(utcTimeMillis: Long) =
                 utcTimeMillis <= System.currentTimeMillis()
         }
     )
+
     var especieExpandida by rememberSaveable { mutableStateOf(false)}
     var mostrarDialogo by rememberSaveable { mutableStateOf(false) }
     var datosCargados by rememberSaveable { mutableStateOf(false) }
-
     var errores by rememberSaveable { mutableStateOf(false) }
+
+    // Solo letras (con tildes y ñ) y espacios
     val regexSoloLetrasYEspacios = remember { Regex("^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\\s]+$") }
 
-    // Función auxiliar para restablecer los campos del formulario a su estado inicial
-    fun clearForm() {
-        nombre = ""
-        especie = null
-        raza = "Mestizo"
-        fechaNacimiento = null
-        sexo = null
-        errores = false
-    }
-
-    // Propiedad derivada: comprueba si el formulario tiene algún dato escrito
-    val isFormDirty = nombre.isNotBlank() ||
-            especie!= null ||
-            fechaNacimiento != null ||
-            sexo != null
-
-    // Propiedad derivada: comprueba si todos los campos requeridos están rellenos
+    // Comprueba si todos los campos requeridos están rellenos
     val isFormComplete = nombre.isNotBlank() &&
             especie!= null &&
             fechaNacimiento != null &&
             sexo != null
 
-
+    // Al editar, carga la mascota una sola vez; datosCargados evita machacar los
+    // cambios del usuario si se gira la pantalla.
     LaunchedEffect(mascotaId){
         if(mascotaId != 0L && !datosCargados) {
             mascotaViewModel.obtenerMascota(mascotaId)?.let { m->
@@ -346,6 +341,7 @@ fun FormularioMascotaScreen (
                         TextButton(
                             onClick = {
                                 datePickerState.selectedDateMillis?.let { millis ->
+                                    // El DatePicker devuelve milisegundos en UTC, se convierten a LocalDate
                                     fechaNacimiento = Instant.ofEpochMilli(millis)
                                         .atZone(ZoneOffset.UTC)
                                         .toLocalDate()
@@ -439,11 +435,13 @@ fun FormularioMascotaScreen (
                             val mascota = Mascota(
                                 id = mascotaId,
                                 nombre = nombre.trim(),
+                                // !! es seguro: isFormComplete ya ha comprobado que no son null
                                 especie = especie!!,
                                 raza = raza.ifBlank{"Mestizo"},
                                 fechaNacimiento = fechaNacimiento!!,
                                 sexo = sexo!!
                             )
+                            // id = 0 -> Room genera uno nuevo; id existente -> actualiza la fila
                             if (mascotaId == 0L) {
                                 mascotaViewModel.guardarMascota(mascota)
                             } else {

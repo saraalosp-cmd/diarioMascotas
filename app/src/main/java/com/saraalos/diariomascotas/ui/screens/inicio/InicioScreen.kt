@@ -28,12 +28,18 @@ import com.saraalos.diariomascotas.ui.components.MascotaCard
 import com.saraalos.diariomascotas.ui.layout.AppScaffold
 import com.saraalos.diariomascotas.ui.viewmodel.MascotaViewModel
 
+/**
+ * Pantalla principal: lista de mascotas.
+ * Si no hay ninguna, muestra un mensaje, el botón + abre el formulario para crear una.
+ */
+
 @Composable
 fun InicioScreen (
     navController: NavController,
     mascotaViewModel: MascotaViewModel
 ) {
 
+    // Se actualiza sola cada vez que cambia la tabla (Flow de Room -> StateFlow del ViewModel)
     val mascotas: List<Mascota> by mascotaViewModel.mascotas.collectAsState()
 
     AppScaffold(
@@ -41,6 +47,7 @@ fun InicioScreen (
         navController = navController,
         floatingActionButton = {
             FloatingActionButton(
+                // Sin id -> mascotaId = 0 -> mascota nueva
                 onClick = { navController.navigate(Routes.FormularioMascota())}
             ) {
                 Icon(
@@ -71,6 +78,7 @@ fun InicioScreen (
                 items(mascotas) {mascota ->
                     MascotaCard(
                         mascota = mascota,
+                        // Sprint 2: abrir la ficha en lugar del formulario de edición
                         onClick = { navController.navigate(Routes.FormularioMascota(mascota.id))}
                     )
                 }
