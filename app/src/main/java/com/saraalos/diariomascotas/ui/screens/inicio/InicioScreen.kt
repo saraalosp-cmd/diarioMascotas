@@ -8,6 +8,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -19,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.saraalos.diariomascotas.R
 import com.saraalos.diariomascotas.data.Mascota
+import com.saraalos.diariomascotas.ui.navigation.Routes
 import com.saraalos.diariomascotas.ui.screens.components.MascotaCard
 import com.saraalos.diariomascotas.ui.screens.layout.AppScaffold
 
@@ -32,7 +37,17 @@ fun InicioScreen (
 
     AppScaffold(
         title = stringResource(id = R.string.inicio),
-        navController = navController
+        navController = navController,
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = { navController.navigate(Routes.FormularioMascota())}
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = stringResource(id = R.string.añadir)
+                    )
+            }
+        }
     ) {paddingValues ->
         if (mascotas.isEmpty()) {
             Column (

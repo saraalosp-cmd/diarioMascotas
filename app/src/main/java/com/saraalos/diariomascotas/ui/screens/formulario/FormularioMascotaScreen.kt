@@ -1,0 +1,388 @@
+package com.saraalos.diariomascotas.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Pets
+import androidx.compose.material3.Button
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.SelectableDates
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
+import com.saraalos.diariomascotas.R
+import com.saraalos.diariomascotas.data.Sexo
+import com.saraalos.diariomascotas.ui.screens.layout.AppScaffold
+import com.saraalos.diariomascotas.ui.theme.DiarioMascotasTheme
+import java.time.LocalDate
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.time.Instant
+
+
+@Composable
+fun FormularioMascotaScreen (navController: NavController){
+
+    var nombre by remember { mutableStateOf("") }
+    var especie by remember { mutableStateOf("") }
+    var raza by remember { mutableStateOf("Mestizo") }
+    var sexo by remember { mutableStateOf<Sexo?>(null) }
+    var fechaNacimiento by remember { mutableStateOf<LocalDate?>(null) }
+    var mostrarCalendario by remember { mutableStateOf(false) }
+    val datePickerState = rememberDatePickerState(
+        selectableDates = object : SelectableDates {
+            override fun isSelectableDate(utcTimeMillis: Long) =
+                utcTimeMillis <= System.currentTimeMillis()
+        }
+    )
+
+    var errores by rememberSaveable { mutableStateOf(false) }
+    val regexSoloLetrasYEspacios = remember { Regex("^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\\s]+$") }
+
+    // Función auxiliar para restablecer los campos del formulario a su estado inicial
+    fun clearForm() {
+        nombre = ""
+        especie = ""
+        raza = "Mestizo"
+        fechaNacimiento = null
+        sexo = null
+        errores = false
+    }
+
+    // Propiedad derivada: comprueba si el formulario tiene algún dato escrito
+    val isFormDirty = nombre.isNotBlank() ||
+            especie.isNotBlank() ||
+            fechaNacimiento != null ||
+            sexo != null
+
+    // Propiedad derivada: comprueba si todos los campos requeridos están rellenos
+    val isFormComplete = nombre.isNotBlank() &&
+            especie.isNotBlank() &&
+            fechaNacimiento != null &&
+            sexo != null
+
+
+    AppScaffold(
+        title = stringResource(id = R.string.nueva),
+        navController = navController
+    ) {paddingValues ->
+        Column(
+            modifier = Modifier
+                .padding(paddingValues)
+                .padding(25.dp)
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.Start
+        ) {
+            // === FOTO ===
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .size(100.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primaryContainer)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Pets,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(40.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(25.dp))
+
+            // === NOMBRE ===
+            Text(
+                text = stringResource(id = R.string.nombre),
+                style = MaterialTheme.typography.labelLarge
+            )
+
+            Spacer(modifier = Modifier.height(5.dp))
+
+            OutlinedTextField(
+                value = nombre,
+                onValueChange = { nuevoNombre ->
+                    if (nuevoNombre.isEmpty() || nuevoNombre.matches(regexSoloLetrasYEspacios)) {
+                        nombre = nuevoNombre
+                    }
+                },
+                isError = errores && nombre.isBlank(),
+                supportingText = {
+                    if (errores && nombre.isBlank()) {
+                        Text(
+                            stringResource(id = R.string.error)
+                        )
+                    }
+                },
+                placeholder = {
+                    Text(
+                        text = stringResource(id = R.string.nombreph)
+                    )
+                },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // === ESPECIE ===
+            Text(
+                text = stringResource(id = R.string.especie),
+                style = MaterialTheme.typography.labelLarge
+            )
+
+            Spacer(modifier = Modifier.height(5.dp))
+
+            OutlinedTextField(
+                value = especie,
+                onValueChange = { nuevaEspecie ->
+                    if (nuevaEspecie.isEmpty() || nuevaEspecie.matches(regexSoloLetrasYEspacios)) {
+                        especie = nuevaEspecie
+                    }
+                },
+                isError = errores && especie.isBlank(),
+                supportingText = {
+                    if (errores && especie.isBlank()) {
+                        Text(
+                            stringResource(id = R.string.error)
+                        )
+                    }
+                },
+                placeholder = {
+                    Text(
+                        text = stringResource(id = R.string.especieph)
+                    )
+                },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // === RAZA ===
+            Text(
+                text = stringResource(id = R.string.raza),
+                style = MaterialTheme.typography.labelLarge
+            )
+
+            Spacer(modifier = Modifier.height(5.dp))
+
+            OutlinedTextField(
+                value = raza,
+                onValueChange = { nuevaEspecie ->
+                    if (nuevaEspecie.isEmpty() || nuevaEspecie.matches(regexSoloLetrasYEspacios)) {
+                        raza = nuevaEspecie
+                    }
+                },
+                supportingText = {},
+                placeholder = {
+                    Text(
+                        text = stringResource(id = R.string.razaph)
+                    )
+                },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // === FECHA NACIMIENTO ===
+            Text(
+                text = stringResource(id = R.string.nac),
+                style = MaterialTheme.typography.labelLarge
+            )
+
+            Spacer(modifier = Modifier.height(5.dp))
+
+            OutlinedTextField(
+                value = fechaNacimiento?.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) ?: "",
+                onValueChange = {},
+                readOnly = true,
+                isError = errores && fechaNacimiento == null,
+                supportingText = {
+                    if (errores && fechaNacimiento == null) {
+                        Text(
+                            stringResource(id = R.string.error)
+                        )
+                    }
+                },
+                placeholder = {
+                    Text(
+                        text = stringResource(id = R.string.nacph),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                },
+                trailingIcon = {
+                    IconButton(
+                        onClick = {
+                            mostrarCalendario = true
+                        }
+                    ) {
+                        Icon(
+                            Icons.Default.DateRange,
+                            contentDescription = "Elegir fecha"
+                        )
+                    }
+                },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            if (mostrarCalendario) {
+                DatePickerDialog(
+                    onDismissRequest = { mostrarCalendario = false },
+                    confirmButton = {
+                        TextButton(
+                            onClick = {
+                                datePickerState.selectedDateMillis?.let { millis ->
+                                    fechaNacimiento = Instant.ofEpochMilli(millis)
+                                        .atZone(ZoneOffset.UTC)
+                                        .toLocalDate()
+                                }
+                                mostrarCalendario = false
+                            }
+                        ) {
+                            Text(stringResource(id = R.string.aceptar))
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(
+                            onClick = { mostrarCalendario = false }
+                        ) {
+                            Text(stringResource(id = R.string.cancelar))
+                        }
+                    }
+                ) {
+                    DatePicker(state = datePickerState)
+                }
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // === SEXO ===
+            Text(
+                text = stringResource(id = R.string.sexo),
+                style = MaterialTheme.typography.labelLarge
+            )
+
+            Row(Modifier.selectableGroup()) {
+                Sexo.entries.forEach { option ->
+                    Row(
+                        modifier = Modifier
+                            .height(35.dp)
+                            .selectable(
+                                selected = (sexo == option),
+                                onClick = { sexo = option },
+                                role = Role.RadioButton
+                            )
+                            .padding(horizontal = 5.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(
+                            modifier = Modifier.padding(end = 8.dp),
+                            selected = (sexo == option),
+                            onClick = null,
+                        )
+                        Text(
+                            text = if (option == Sexo.MACHO) "Macho" else "Hembra",
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+                    }
+                }
+            }
+
+            if (errores && sexo == null) {
+                Text(
+                    text = stringResource(id = R.string.error),
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+
+            Spacer(modifier = Modifier.height(30.dp))
+
+            // === BOTONES ===
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                // === CANCELAR ===
+                OutlinedButton(
+                    onClick = {
+                        navController.popBackStack()
+                    }
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.cancelar)
+                    )
+                }
+
+                Spacer(modifier = Modifier.width(15.dp))
+
+                // === GUARDAR ===
+                Button(
+                    onClick = {
+                        if (isFormComplete) {
+
+                        } else {
+                            errores = true
+                        }
+                    }
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.guardar)
+                    )
+                }
+            }
+        }
+    }
+}
+
+
+@Preview(showBackground = true)
+@Composable
+fun FormularioMascotaScreenPreview() {
+    DiarioMascotasTheme {
+        FormularioMascotaScreen(navController = rememberNavController())
+    }
+}

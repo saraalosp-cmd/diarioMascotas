@@ -1,7 +1,23 @@
 <resources>
     <string name="app_name">DiarioMascotas</string>
     <string name="inicio">Mis mascotas</string>
+    <string name="nueva">Nueva Mascota</string>
     <string name="lista">Añade tus mascotas</string>
     <string name="edad">%d años</string>
     <string name="listaVacia">Aún no hay mascotas</string>
+    <string name="nombre">Nombre *</string>
+    <string name="nombreph">Introduce el nombre de tu mascota</string>
+    <string name="especie">Especie *</string>
+    <string name="especieph">Introduce la especie de tu mascota</string>
+    <string name="raza">Raza</string>
+    <string name="razaph">Introduce la raza de tu mascota</string>
+    <string name="nac">Fecha de nacimiento *</string>
+    <string name="nacph">Introduce la fecha de nacimiento de tu mascota</string>
+    <string name="sexo">Sexo *</string>
+    <string name="sexoph">Introduce el sexo de tu mascota</string>
+    <string name="aceptar">Aceptar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="guardar">Guardar</string>
+    <string name="añadir">Añadir</string>
+    <string name="error">Este campo es obligatorio</string>
 </resources>

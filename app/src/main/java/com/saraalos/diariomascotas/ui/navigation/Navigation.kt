@@ -5,6 +5,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.saraalos.diariomascotas.ui.screens.FormularioMascotaScreen
 import com.saraalos.diariomascotas.ui.screens.InicioScreen
 import com.saraalos.diariomascotas.ui.screens.InicioViewModel
 
@@ -19,6 +20,10 @@ fun Navigation() {
     ) {
         composable<Routes.Inicio> {
             InicioScreen(navController, inicioViewModel)
+        }
+
+        composable<Routes.FormularioMascota> {
+            FormularioMascotaScreen(navController)
         }
     }
 }
