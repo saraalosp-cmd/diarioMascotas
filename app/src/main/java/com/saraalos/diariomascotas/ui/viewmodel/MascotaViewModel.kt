@@ -36,6 +36,16 @@ class MascotaViewModel(private val dao: MascotaDao): ViewModel() {
         }
     }
 
+    suspend fun obtenerMascota (id: Long): Mascota? {
+        return dao.getById(id)
+    }
+
+    fun actualizarMascota(mascota: Mascota) {
+        viewModelScope.launch {
+            dao.update(mascota)
+        }
+    }
+
     companion object {
         val Factory = viewModelFactory {
             initializer {

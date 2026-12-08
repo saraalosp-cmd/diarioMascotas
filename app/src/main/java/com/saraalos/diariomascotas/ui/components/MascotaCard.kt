@@ -37,9 +37,12 @@ import java.time.Period
 
 @Composable
 fun MascotaCard (
-    mascota: Mascota
+    mascota: Mascota,
+    onClick: () -> Unit
 ) {
-    Card{
+    Card(
+        onClick = onClick
+    ){
         Row (
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -149,22 +152,4 @@ fun MascotaCard (
                 )
             }
         }
-}
-
-
-
-@Preview(showBackground = true)
-@Composable
-fun MascotaCardPreview() {
-    DiarioMascotasTheme {
-        MascotaCard(
-            mascota = Mascota(
-                nombre = "Riki",
-                especie = Especie.PERRO,
-                raza = "Mestizo",
-                sexo = Sexo.MACHO,
-                fechaNacimiento = LocalDate.of(2019, 3, 2)
-            )
-        )
-    }
 }

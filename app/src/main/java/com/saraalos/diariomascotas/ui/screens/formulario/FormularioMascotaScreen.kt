@@ -39,6 +39,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -71,7 +72,8 @@ import java.time.Instant
 @Composable
 fun FormularioMascotaScreen (
     navController: NavController,
-    mascotaViewModel: MascotaViewModel
+    mascotaViewModel: MascotaViewModel,
+    mascotaId: Long
 ){
 
     var nombre by remember { mutableStateOf("") }
@@ -114,8 +116,21 @@ fun FormularioMascotaScreen (
             sexo != null
 
 
+    LaunchedEffect(mascotaId){
+        if(mascotaId != 0L) {
+            mascotaViewModel.obtenerMascota(mascotaId)?.let { m->
+                nombre = m.nombre
+                especie = m.especie
+                raza = m.raza
+                sexo = m.sexo
+                fechaNacimiento = m.fechaNacimiento
+            }
+        }
+    }
+
     AppScaffold(
-        title = stringResource(id = R.string.nueva),
+        title = if (mascotaId == 0L) stringResource(id = R.string.nueva)
+                else stringResource(id = R.string.editar),
         navController = navController
     ) {paddingValues ->
         Column(
@@ -408,13 +423,18 @@ fun FormularioMascotaScreen (
                     onClick = {
                         if (isFormComplete) {
                             val mascota = Mascota(
+                                id = mascotaId,
                                 nombre = nombre.trim(),
                                 especie = especie!!,
                                 raza = raza.ifBlank{"Mestizo"},
                                 fechaNacimiento = fechaNacimiento!!,
                                 sexo = sexo!!
                             )
-                            mascotaViewModel.guardarMascota(mascota)
+                            if (mascotaId == 0L) {
+                                mascotaViewModel.guardarMascota(mascota)
+                            } else {
+                                mascotaViewModel.actualizarMascota(mascota)
+                            }
                             navController.popBackStack()
                         } else {
                             errores = true

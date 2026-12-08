@@ -69,7 +69,10 @@ fun InicioScreen (
                 contentPadding = PaddingValues(horizontal = 16.dp)
             ) {
                 items(mascotas) {mascota ->
-                    MascotaCard(mascota = mascota)
+                    MascotaCard(
+                        mascota = mascota,
+                        onClick = { navController.navigate(Routes.FormularioMascota(mascota.id))}
+                    )
                 }
             }
         }

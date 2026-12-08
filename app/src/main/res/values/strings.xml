@@ -19,5 +19,6 @@
     <string name="cancelar">Cancelar</string>
     <string name="guardar">Guardar</string>
     <string name="añadir">Añadir</string>
+    <string name="editar">Editar mascota</string>
     <string name="error">Este campo es obligatorio</string>
 </resources>
