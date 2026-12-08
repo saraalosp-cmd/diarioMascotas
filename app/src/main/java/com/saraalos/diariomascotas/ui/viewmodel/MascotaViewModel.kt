@@ -46,6 +46,12 @@ class MascotaViewModel(private val dao: MascotaDao): ViewModel() {
         }
     }
 
+    fun eliminarMascota(id: Long) {
+        viewModelScope.launch{
+            dao.deleteById(id)
+        }
+    }
+
     companion object {
         val Factory = viewModelFactory {
             initializer {

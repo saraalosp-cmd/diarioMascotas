@@ -19,7 +19,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Pets
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -89,6 +91,7 @@ fun FormularioMascotaScreen (
         }
     )
     var especieExpandida by remember { mutableStateOf(false)}
+    var mostrarDialogo by remember { mutableStateOf(false) }
 
     var errores by rememberSaveable { mutableStateOf(false) }
     val regexSoloLetrasYEspacios = remember { Regex("^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\\s]+$") }
@@ -131,7 +134,19 @@ fun FormularioMascotaScreen (
     AppScaffold(
         title = if (mascotaId == 0L) stringResource(id = R.string.nueva)
                 else stringResource(id = R.string.editar),
-        navController = navController
+        navController = navController,
+        actions = {
+            if (mascotaId != 0L) {
+                IconButton(
+                    onClick = { mostrarDialogo = true}
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = stringResource(id = R.string.eliminar)
+                    )
+                }
+            }
+        }
     ) {paddingValues ->
         Column(
             modifier = Modifier
@@ -443,6 +458,43 @@ fun FormularioMascotaScreen (
                 ) {
                     Text(
                         text = stringResource(id = R.string.guardar)
+                    )
+                }
+
+                if (mostrarDialogo) {
+                    AlertDialog(
+                        onDismissRequest = { mostrarDialogo = false},
+                        title = {
+                            Text(
+                                stringResource(id = R.string.eliminarMascota)
+                            )
+                        },
+                        text = {
+                            Text(
+                                stringResource(id= R.string.confirmar, nombre)
+                            )
+                        },
+                        confirmButton = {
+                            TextButton(
+                                onClick = {
+                                    mascotaViewModel.eliminarMascota(mascotaId)
+                                    mostrarDialogo = false
+                                    navController.popBackStack()
+                                }
+                            ) {
+                                Text(
+                                    text = stringResource(id = R.string.eliminarMascota),
+                                    color = MaterialTheme.colorScheme.error
+                                )
+                            }
+                        },
+                        dismissButton = {
+                            TextButton(
+                                onClick = {mostrarDialogo = false}
+                            ) {
+                                Text(stringResource(id = R.string.cancelar))
+                            }
+                        }
                     )
                 }
             }

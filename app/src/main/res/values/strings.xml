@@ -19,6 +19,9 @@
     <string name="cancelar">Cancelar</string>
     <string name="guardar">Guardar</string>
     <string name="añadir">Añadir</string>
+    <string name="eliminar">Eliminar</string>
     <string name="editar">Editar mascota</string>
     <string name="error">Este campo es obligatorio</string>
+    <string name="eliminarMascota">Eliminar mascota</string>
+    <string name="confirmar">¿Seguro que quieres eliminar a %s? Esta acción no se puede deshacer.</string>
 </resources>

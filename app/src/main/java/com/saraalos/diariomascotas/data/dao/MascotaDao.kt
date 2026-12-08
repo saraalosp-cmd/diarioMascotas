@@ -13,8 +13,8 @@ interface MascotaDao {
     @Insert
     suspend fun insertAll(vararg mascotas: Mascota)
 
-    @Delete
-    suspend fun delete(mascotas: Mascota)
+    @Query("DELETE FROM mascota WHERE id = :id")
+    suspend fun deleteById(id: Long)
 
     @Query ("SELECT * FROM mascota ORDER BY nombre")
     fun getAll(): Flow<List<Mascota>>
