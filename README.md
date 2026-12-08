@@ -9,7 +9,7 @@ Aplicación Android para llevar el seguimiento de la salud de las mascotas. Perm
 - Kotlin
 - Jetpack Compose (Material 3)
 - Navigation Compose
-- SQLite 
+- Room 3 (base de datos SQLite) 
 - Android Studio
 - Git/GitHub
 
@@ -62,7 +62,7 @@ Como usuario de la app, quiero:
 **Requisitos**
 
 - Android Studio
-- Emulador o móvil Android
+- Emulador o móvil Android 8.1 o superior
 
 **Pasos**
 
@@ -73,16 +73,28 @@ Como usuario de la app, quiero:
 ```
 
 2. Abre la carpeta del proyecto en Android Studio y espera a que Gradle termine de sincronizar.
-3. Ejecuta la aplicación en un emulador o en un móvil (botón ▶ *Run*)
+3. Ejecuta la aplicación en un emulador o en un móvil (botón ▶ *Run*).
 
 No hace falta instalar ninguna base de datos: SQLite está integrada en Android.
 
-### ➡️ Próximos pasos (Sprint 1)
+### 📋 Estado del proyecto
 
-- Crear el tema, la navegación y la pantalla de carga.
-- Diseñar la base de datos y crear la tabla Mascota.
-- Lista de mascotas.
-- Añadir, editar y eliminar mascotas (sin foto).
+**Implementadas (Sprint 1)**
+
+- Pantalla de carga con el logo.
+- Lista de mascotas ordenada por nombre, con su sexo, especie, raza y edad. Se actualiza sola al añadir, editar o eliminar.
+- Añadir y editar mascotas con el mismo formulario (sin foto).
+- Validación del formulario: campos obligatorios, solo letras en nombre y raza, y sin fechas futuras.
+- Eliminar una mascota con confirmación.
+- Los datos se guardan en el móvil con Room.
+
+### ➡️ Próximos pasos (Sprint 2)
+
+- Foto de la mascota desde la galería.
+- Ficha de la mascota.
+- Guardar el historial de cada mascota (vacunas, visitas, pesos y pruebas).
+- Formulario para añadir y editar registros del historial.
+- Consultar el historial ordenado por fecha.
 
 ### 👩‍💻 Autora
 Sara Alós Plaza - 2º DAM <2026/2027>
