@@ -53,16 +53,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import androidx.navigation.compose.rememberNavController
 import com.saraalos.diariomascotas.R
 import com.saraalos.diariomascotas.data.Especie
 import com.saraalos.diariomascotas.data.Mascota
 import com.saraalos.diariomascotas.data.Sexo
 import com.saraalos.diariomascotas.ui.layout.AppScaffold
-import com.saraalos.diariomascotas.ui.theme.DiarioMascotasTheme
 import com.saraalos.diariomascotas.ui.viewmodel.MascotaViewModel
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -78,20 +75,21 @@ fun FormularioMascotaScreen (
     mascotaId: Long
 ){
 
-    var nombre by remember { mutableStateOf("") }
-    var especie by remember { mutableStateOf<Especie?>(null) }
-    var raza by remember { mutableStateOf("Mestizo") }
-    var sexo by remember { mutableStateOf<Sexo?>(null) }
-    var fechaNacimiento by remember { mutableStateOf<LocalDate?>(null) }
-    var mostrarCalendario by remember { mutableStateOf(false) }
+    var nombre by rememberSaveable { mutableStateOf("") }
+    var especie by rememberSaveable { mutableStateOf<Especie?>(null) }
+    var raza by rememberSaveable { mutableStateOf("Mestizo") }
+    var sexo by rememberSaveable { mutableStateOf<Sexo?>(null) }
+    var fechaNacimiento by rememberSaveable { mutableStateOf<LocalDate?>(null) }
+    var mostrarCalendario by rememberSaveable { mutableStateOf(false) }
     val datePickerState = rememberDatePickerState(
         selectableDates = object : SelectableDates {
             override fun isSelectableDate(utcTimeMillis: Long) =
                 utcTimeMillis <= System.currentTimeMillis()
         }
     )
-    var especieExpandida by remember { mutableStateOf(false)}
-    var mostrarDialogo by remember { mutableStateOf(false) }
+    var especieExpandida by rememberSaveable { mutableStateOf(false)}
+    var mostrarDialogo by rememberSaveable { mutableStateOf(false) }
+    var datosCargados by rememberSaveable { mutableStateOf(false) }
 
     var errores by rememberSaveable { mutableStateOf(false) }
     val regexSoloLetrasYEspacios = remember { Regex("^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\\s]+$") }
@@ -120,7 +118,7 @@ fun FormularioMascotaScreen (
 
 
     LaunchedEffect(mascotaId){
-        if(mascotaId != 0L) {
+        if(mascotaId != 0L && !datosCargados) {
             mascotaViewModel.obtenerMascota(mascotaId)?.let { m->
                 nombre = m.nombre
                 especie = m.especie
@@ -128,6 +126,7 @@ fun FormularioMascotaScreen (
                 sexo = m.sexo
                 fechaNacimiento = m.fechaNacimiento
             }
+            datosCargados = true
         }
     }
 
