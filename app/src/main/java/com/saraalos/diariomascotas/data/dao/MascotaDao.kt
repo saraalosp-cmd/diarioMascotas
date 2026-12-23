@@ -32,4 +32,7 @@ interface MascotaDao {
     /** Actualiza la mascota cuyo id coincide con el de la mascota recibida. */
     @Update
     suspend fun update(vararg mascotas: Mascota)
+
+    @Query("SELECT * FROM mascota WHERE id = :id")
+    fun getByIdFlow(id: Long): Flow<Mascota?>
 }

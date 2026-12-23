@@ -28,4 +28,7 @@
     <string name="edadanyos">%d años</string>
     <string name="edadmes">1 mes</string>
     <string name="edadmeses">%d meses</string>
+    <string name="edadStr">Edad</string>
+    <string name="pesoStr">Peso</string>
+    <string name="nacimientoStr">Nacimiento</string>
 </resources>

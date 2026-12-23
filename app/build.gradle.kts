@@ -43,6 +43,7 @@ dependencies {
 
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.foundation.layout)
+
     val room_version = "3.0.3"
 
     implementation("androidx.room3:room3-runtime:$room_version")

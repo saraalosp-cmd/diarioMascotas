@@ -61,6 +61,7 @@ import com.saraalos.diariomascotas.data.Mascota
 import com.saraalos.diariomascotas.data.Sexo
 import com.saraalos.diariomascotas.ui.components.FotoMascota
 import com.saraalos.diariomascotas.ui.layout.AppScaffold
+import com.saraalos.diariomascotas.ui.navigation.Routes
 import com.saraalos.diariomascotas.ui.viewmodel.MascotaViewModel
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -493,7 +494,7 @@ fun FormularioMascotaScreen (
                                 onClick = {
                                     mascotaViewModel.eliminarMascota(mascotaId)
                                     mostrarDialogo = false
-                                    navController.popBackStack()
+                                    navController.popBackStack(Routes.Inicio, inclusive = false)
                                 }
                             ) {
                                 Text(

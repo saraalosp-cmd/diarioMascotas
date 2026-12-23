@@ -8,6 +8,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.saraalos.diariomascotas.ui.screens.FormularioMascotaScreen
 import com.saraalos.diariomascotas.ui.screens.InicioScreen
+import com.saraalos.diariomascotas.ui.screens.ficha.FichaScreen
 import com.saraalos.diariomascotas.ui.viewmodel.MascotaViewModel
 
 /**
@@ -35,5 +36,9 @@ fun Navigation() {
             val ruta = backStackEntry.toRoute<Routes.FormularioMascota>()
             FormularioMascotaScreen(navController, mascotaViewModel, ruta.mascotaId)
         }
-    }
+
+        composable<Routes.Ficha> {backStackEntry ->
+            val ruta = backStackEntry.toRoute<Routes.Ficha>()
+            FichaScreen(navController, mascotaViewModel, ruta.mascotaId) }
+        }
 }

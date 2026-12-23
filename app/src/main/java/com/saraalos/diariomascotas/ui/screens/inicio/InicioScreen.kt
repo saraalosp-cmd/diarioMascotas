@@ -78,8 +78,7 @@ fun InicioScreen (
                 items(mascotas) {mascota ->
                     MascotaCard(
                         mascota = mascota,
-                        // Sprint 2: abrir la ficha en lugar del formulario de edición
-                        onClick = { navController.navigate(Routes.FormularioMascota(mascota.id))}
+                        onClick = { navController.navigate(Routes.Ficha(mascota.id))}
                     )
                 }
             }

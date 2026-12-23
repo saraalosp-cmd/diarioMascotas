@@ -8,6 +8,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.saraalos.diariomascotas.data.Mascota
 import com.saraalos.diariomascotas.data.dao.MascotaDao
 import com.saraalos.diariomascotas.data.database.AppDataBase
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -62,6 +63,8 @@ class MascotaViewModel(private val dao: MascotaDao): ViewModel() {
             dao.deleteById(id)
         }
     }
+
+    fun observarMascota(id: Long): Flow<Mascota?> = dao.getByIdFlow(id)
 
     /** Indica cómo crear el viewModel: necesita el DAO, que se obtiene de la base de datos. */
     companion object {

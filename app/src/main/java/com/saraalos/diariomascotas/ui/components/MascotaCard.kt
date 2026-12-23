@@ -118,19 +118,8 @@ fun MascotaCard (
 
                 Row {
                     // === EDAD Y PESO ===
-
-                    /** La edad no se guarda: se calcula desde la fecha de nacimiento.*/
-                    val periodo = Period.between(mascota.fechaNacimiento, LocalDate.now())
-                    val textoEdad = if (periodo.years > 0) {
-                        if (periodo.years == 1) stringResource(id = R.string.edadanyo)
-                        else stringResource(id = R.string.edadanyos, periodo.years)
-                    } else {
-                        if (periodo.months == 1) stringResource(id = R.string.edadmes)
-                        else stringResource(id = R.string.edadmeses, periodo.months)
-                    }
-
                     Text(
-                        text = textoEdad,
+                        text = textoEdad(mascota.fechaNacimiento),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
