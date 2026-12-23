@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.Flow
 /**
  * Acceso a la tabla mascota. Room genera la implementación al compilar.
  */
+
 @Dao
 interface MascotaDao {
 
@@ -33,6 +34,7 @@ interface MascotaDao {
     @Update
     suspend fun update(vararg mascotas: Mascota)
 
+    /** Masdcota con ese id: la ficha se actualiza sola al volver de editar. */
     @Query("SELECT * FROM mascota WHERE id = :id")
     fun getByIdFlow(id: Long): Flow<Mascota?>
 }

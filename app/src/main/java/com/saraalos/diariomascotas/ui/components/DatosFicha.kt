@@ -12,7 +12,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 
-
+/**
+ * Un dato de la ficha en una caja: el valor arriba y su etiqueta debajo.
+ */
 @Composable
 fun DatoFicha(
     valor: String,

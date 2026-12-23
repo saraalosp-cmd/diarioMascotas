@@ -16,6 +16,15 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.Dp
 import coil3.compose.AsyncImage
 
+/**
+ * Foto de la mascota recortada en círculo. Si no tiene foto muestra la huella por defecto.
+ * Se usa en la tarjeta, el formulario y la ficha con distintos tamaños.
+ *
+ * @param foto URI de la foto en la galería (null si no tiene)
+ * @param nombre para el contentDescription
+ * @param tamano diámetro del círculo
+ * @param modifier lo decide quien lo usa
+ */
 
 @Composable
 fun FotoMascota (

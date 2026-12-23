@@ -18,5 +18,6 @@ sealed class Routes{
     /** Formulario de mascota: mascotaId = 0 para crear una nueva, o el id de la que se edita. */
     @Serializable data class FormularioMascota (val mascotaId: Long = 0L): Routes()
 
+    /** Ficha de una mascota: necesita su id para saber cuál mostrar. */
     @Serializable data class Ficha(val mascotaId: Long): Routes()
 }

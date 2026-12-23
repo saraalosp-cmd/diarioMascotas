@@ -129,13 +129,13 @@ fun FormularioMascotaScreen (
         }
     }
 
-    // Variables para el selector de fotos
+    // Selector de fotos del sistema. takePersistableUriPermission conserva el permiso de lectura
+    // aunque se cierre la app; si no, la foto dejaría de verse al volver a abrirla.
     val context = LocalContext.current
     val selectorFoto = rememberLauncherForActivityResult(
         ActivityResultContracts.PickVisualMedia()
     ) {uri ->
         if (uri != null) {
-            // acceso al contenido fuera de la app que no caduca
             context.contentResolver.takePersistableUriPermission(
                 uri, Intent.FLAG_GRANT_READ_URI_PERMISSION
             )
@@ -494,6 +494,7 @@ fun FormularioMascotaScreen (
                                 onClick = {
                                     mascotaViewModel.eliminarMascota(mascotaId)
                                     mostrarDialogo = false
+                                    // Al eliminar se vuelve a Inicio, saltándose la ficha de la mascota borrada.
                                     navController.popBackStack(Routes.Inicio, inclusive = false)
                                 }
                             ) {

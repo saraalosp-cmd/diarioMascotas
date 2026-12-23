@@ -39,13 +39,20 @@ import com.saraalos.diariomascotas.ui.navigation.Routes
 import com.saraalos.diariomascotas.ui.viewmodel.MascotaViewModel
 import java.time.format.DateTimeFormatter
 
+/**
+ * Ficha de una mascota: foto, nombre, especie y raza, y sus datos (edad, peso y nacimiento).
+ * El lápiz abre el formulario de edición.
+ */
+
 @Composable
 fun FichaScreen(
     navController: NavController,
     mascotaViewModel: MascotaViewModel,
     mascotaId: Long
 ) {
+    // remember: se crea el Flow una sola vez por mascota, no en cada redibujado
     val mascota by remember(mascotaId) { mascotaViewModel.observarMascota(mascotaId) }.collectAsState(initial=null)
+    // Mientras Room responde (o si se ha eliminado la imagen) es null: no pinta nada
     val m = mascota ?: return
 
     AppScaffold(

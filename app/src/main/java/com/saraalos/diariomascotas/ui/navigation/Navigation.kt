@@ -37,6 +37,7 @@ fun Navigation() {
             FormularioMascotaScreen(navController, mascotaViewModel, ruta.mascotaId)
         }
 
+        // Ficha: lee el id de la ruta para saber qué mascota mostrar
         composable<Routes.Ficha> {backStackEntry ->
             val ruta = backStackEntry.toRoute<Routes.Ficha>()
             FichaScreen(navController, mascotaViewModel, ruta.mascotaId) }

@@ -6,6 +6,11 @@ import com.saraalos.diariomascotas.R
 import java.time.LocalDate
 import java.time.Period
 
+/**
+ * Devuelve la edad como texto. No se guarda: se calcula desde la fecha de nacimiento.
+ * Si no ha cumplido un año se muestra en meses.
+ */
+
 @Composable
 fun textoEdad(fechaNacimiento: LocalDate): String {
     /** La edad no se guarda: se calcula desde la fecha de nacimiento.*/
