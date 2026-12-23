@@ -55,19 +55,13 @@ fun MascotaCard (
                 .fillMaxWidth()
                 .padding(12.dp)
         ){
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(60.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primaryContainer)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Pets,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer
-                )
-            }
+            // === FOTO ===
+            // recibe una mascota ya guardada
+            FotoMascota(
+                foto = mascota.foto,
+                nombre = mascota.nombre,
+                tamano = 60.dp
+            )
 
             Column(
                 horizontalAlignment = Alignment.Start,

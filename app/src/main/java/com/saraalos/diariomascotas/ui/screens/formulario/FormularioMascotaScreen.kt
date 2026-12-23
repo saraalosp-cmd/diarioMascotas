@@ -1,8 +1,11 @@
 package com.saraalos.diariomascotas.ui.screens
 
-import androidx.compose.foundation.background
+import android.content.Intent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,17 +13,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Pets
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.DatePicker
@@ -49,7 +49,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -59,6 +59,7 @@ import com.saraalos.diariomascotas.R
 import com.saraalos.diariomascotas.data.Especie
 import com.saraalos.diariomascotas.data.Mascota
 import com.saraalos.diariomascotas.data.Sexo
+import com.saraalos.diariomascotas.ui.components.FotoMascota
 import com.saraalos.diariomascotas.ui.layout.AppScaffold
 import com.saraalos.diariomascotas.ui.viewmodel.MascotaViewModel
 import java.time.LocalDate
@@ -87,6 +88,7 @@ fun FormularioMascotaScreen (
     var sexo by rememberSaveable { mutableStateOf<Sexo?>(null) }
     var fechaNacimiento by rememberSaveable { mutableStateOf<LocalDate?>(null) }
     var mostrarCalendario by rememberSaveable { mutableStateOf(false) }
+    var foto by rememberSaveable{ mutableStateOf<String?>(null) }
 
     // Solo se pueden elegir fechas hasta hoy (no hay nacimientos en el futuro)
     val datePickerState = rememberDatePickerState(
@@ -120,8 +122,23 @@ fun FormularioMascotaScreen (
                 raza = m.raza
                 sexo = m.sexo
                 fechaNacimiento = m.fechaNacimiento
+                foto = m.foto
             }
             datosCargados = true
+        }
+    }
+
+    // Variables para el selector de fotos
+    val context = LocalContext.current
+    val selectorFoto = rememberLauncherForActivityResult(
+        ActivityResultContracts.PickVisualMedia()
+    ) {uri ->
+        if (uri != null) {
+            // acceso al contenido fuera de la app que no caduca
+            context.contentResolver.takePersistableUriPermission(
+                uri, Intent.FLAG_GRANT_READ_URI_PERMISSION
+            )
+            foto = uri.toString()
         }
     }
 
@@ -151,21 +168,20 @@ fun FormularioMascotaScreen (
             horizontalAlignment = Alignment.Start
         ) {
             // === FOTO ===
-            Box(
-                contentAlignment = Alignment.Center,
+            // todavía se está rellenando
+            FotoMascota(
+                foto = foto,
+                nombre = nombre,
+                tamano = 100.dp,
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
-                    .size(100.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primaryContainer)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Pets,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.size(40.dp)
-                )
-            }
+                    .clickable {
+                        selectorFoto.launch(
+                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                        )
+                    }
+            )
+
 
             Spacer(modifier = Modifier.height(25.dp))
 
@@ -439,7 +455,8 @@ fun FormularioMascotaScreen (
                                 especie = especie!!,
                                 raza = raza.ifBlank{"Mestizo"},
                                 fechaNacimiento = fechaNacimiento!!,
-                                sexo = sexo!!
+                                sexo = sexo!!,
+                                foto = foto
                             )
                             // id = 0 -> Room genera uno nuevo; id existente -> actualiza la fila
                             if (mascotaId == 0L) {
